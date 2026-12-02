@@ -1,4 +1,9 @@
+import * as tus from 'tus-js-client';
 import { supabase, BUCKET, SUPABASE_URL, SUPABASE_KEY } from '../lib/supabase';
+
+// Au-delà de cette taille, envoi "reprenable" par morceaux de 6 Mo (TUS) :
+// plus fiable sur réseau mobile, et reprend tout seul après une micro-coupure.
+const RESUMABLE_FROM = 6 * 1024 * 1024;
 
 const pad = (n) => String(n).padStart(2, '0');
 const rand = () => Math.random().toString(36).slice(2, 8);
@@ -85,12 +90,57 @@ export function videoThumbnail(file, timeoutMs = 6000) {
   });
 }
 
-/** Envoi avec barre de progression (XHR, car fetch ne donne pas la progression de l'envoi). */
-export async function uploadFile(path, blob, contentType, onProgress) {
+const tooLargeMessage = (size) =>
+  `Fichier trop lourd (${formatSize(size)}) pour la limite actuelle du stockage. Augmente-la dans Supabase (Storage → Settings → Upload file size limit) ou raccourcis la vidéo.`;
+
+async function accessToken() {
   const { data } = await supabase.auth.getSession();
   const token = data.session?.access_token;
   if (!token) throw new Error('Session expirée, reconnecte-toi.');
+  return token;
+}
 
+/** Envoie un fichier dans le bucket, avec progression. Choisit automatiquement la méthode. */
+export async function uploadFile(path, blob, contentType, onProgress) {
+  const token = await accessToken();
+  if (blob.size >= RESUMABLE_FROM) return uploadResumable(path, blob, contentType, onProgress, token);
+  return uploadSimple(path, blob, contentType, onProgress, token);
+}
+
+function uploadResumable(path, blob, contentType, onProgress, token) {
+  const host = new URL(SUPABASE_URL).hostname.split('.')[0];
+  return new Promise((resolve, reject) => {
+    const upload = new tus.Upload(blob, {
+      endpoint: `https://${host}.storage.supabase.co/storage/v1/upload/resumable`,
+      retryDelays: [0, 1000, 3000, 5000, 10000, 20000],
+      chunkSize: 6 * 1024 * 1024, // imposé par Supabase
+      headers: { authorization: `Bearer ${token}`, apikey: SUPABASE_KEY, 'x-upsert': 'true' },
+      uploadDataDuringCreation: true,
+      removeFingerprintOnSuccess: true,
+      metadata: {
+        bucketName: BUCKET,
+        objectName: path,
+        contentType: contentType || blob.type || 'application/octet-stream',
+        cacheControl: '31536000',
+      },
+      onProgress: (sent, total) => onProgress?.(sent / total),
+      onSuccess: () => resolve(path),
+      onError: (err) => {
+        const status = err?.originalResponse?.getStatus?.();
+        const body = err?.originalResponse?.getBody?.() || '';
+        if (status === 413 || /maximum allowed size|too large|EntityTooLarge/i.test(body + err.message)) {
+          reject(new Error(tooLargeMessage(blob.size)));
+        } else {
+          reject(new Error(`Envoi interrompu (${status || 'réseau'}). Réessaie, idéalement en Wi-Fi.`));
+        }
+      },
+    });
+    upload.start();
+  });
+}
+
+/** Envoi simple (petits fichiers) avec barre de progression via XHR. */
+function uploadSimple(path, blob, contentType, onProgress, token) {
   return new Promise((resolve, reject) => {
     const xhr = new XMLHttpRequest();
     xhr.open('POST', `${SUPABASE_URL}/storage/v1/object/${BUCKET}/${path}`);
@@ -109,9 +159,7 @@ export async function uploadFile(path, blob, contentType, onProgress) {
       } catch {
         /* réponse non JSON */
       }
-      if (xhr.status === 413 || /maximum allowed size|too large/i.test(msg)) {
-        msg = 'Fichier trop lourd pour le stockage. Raccourcis la vidéo ou augmente la limite dans Supabase (voir le README).';
-      }
+      if (xhr.status === 413 || /maximum allowed size|too large/i.test(msg)) msg = tooLargeMessage(blob.size);
       reject(new Error(msg));
     };
     xhr.onerror = () => reject(new Error('Connexion interrompue pendant l’envoi.'));

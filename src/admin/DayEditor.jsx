@@ -17,7 +17,7 @@ const EMOJIS = {
   digital: ['💌', '❤️', '🎶', '🌙', '✨', '📸', '🍽️', '🎟️'],
 };
 
-const VIDEO_WARN_BYTES = 50 * 1024 * 1024;
+const VIDEO_WARN_BYTES = 300 * 1024 * 1024;
 
 const EMPTY = {
   type: 'digital',
@@ -138,7 +138,7 @@ export default function DayEditor({ day, row, serverDay, onSaved }) {
     if (file.size > VIDEO_WARN_BYTES) {
       setMsg({
         type: 'warn',
-        text: `Vidéo de ${formatSize(file.size)} : au-delà de 50 Mo l'envoi peut être refusé. Si c'est le cas, raccourcis-la dans Photos (Modifier → couper).`,
+        text: `Vidéo de ${formatSize(file.size)} : c'est très lourd, elle mettra du temps à charger chez elle. Si possible, raccourcis-la dans Photos (Modifier → couper).`,
       });
     }
     const id = `video-${Date.now()}`;
@@ -329,7 +329,7 @@ export default function DayEditor({ day, row, serverDay, onSaved }) {
             <button type="button" className="adm-btn adm-btn--soft" disabled={uploading} onClick={() => videoInput.current?.click()}>
               {form.video ? '🔁 Remplacer la vidéo' : '🎬 Choisir une vidéo dans ma pellicule'}
             </button>
-            <small className="adm-muted">L’iPhone la convertit automatiquement dans un format lisible partout. Idéal : moins d’1 min 30.</small>
+            <small className="adm-muted">Astuce : passe par Safari plutôt que Chrome, et privilégie le Wi-Fi pour les grosses vidéos.</small>
           </div>
         )}
 

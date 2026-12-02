@@ -21,7 +21,7 @@ Tout se gère depuis la page d'admin : **https://mazza92.github.io/advent/#/admi
 ### Vidéos et photos
 
 - Les vidéos se choisissent directement dans la pellicule. Safari les convertit tout seul dans un format lisible partout (pas besoin de HandBrake).
-- Limite : **50 Mo par fichier** (environ 1 à 2 minutes). Pour une vidéo plus longue, coupe-la dans Photos (Modifier), ou augmente la limite dans Supabase : *Storage → Settings → Upload file size limit*.
+- Les grosses vidéos sont envoyées par morceaux (reprise automatique en cas de coupure). La taille maximale se règle dans Supabase : *Storage → Settings → Upload file size limit* (par défaut 50 Mo).
 - Une miniature est créée automatiquement à partir de la vidéo.
 - Les photos sont redimensionnées automatiquement avant l'envoi (plus rapide à charger pour elle).
 
