@@ -1,0 +1,224 @@
+[
+  {
+    "day": 1,
+    "type": "video",
+    "mode": "direct",
+    "title": "Un joli souvenir ❤️",
+    "message": "Le premier jour, un petit moment que j'aime beaucoup.",
+    "video": "/surprises/videos/exemple-souvenir.mp4",
+    "thumbnail": "/surprises/thumbnails/exemple-souvenir.webp"
+  },
+  {
+    "day": 2,
+    "type": "candy",
+    "mode": "direct",
+    "title": "Petite gourmandise",
+    "emoji": "🍫",
+    "message": "Aujourd'hui, tu as gagné une petite douceur !\nViens récupérer ton butin ❤️"
+  },
+  {
+    "day": 3,
+    "type": "physical_gift",
+    "mode": "hint",
+    "hint": "Quelque chose t'attend… cherche bien près de ta tasse préférée.",
+    "title": "Un petit cadeau",
+    "emoji": "🎁",
+    "message": "Un petit cadeau t'attend… J'espère qu'il te fera plaisir ❤️"
+  },
+  {
+    "day": 4,
+    "type": "digital",
+    "mode": "direct",
+    "title": "Juste quelques mots…",
+    "message": "Même les journées les plus froides sont belles quand je les passe avec toi. ❤️"
+  },
+  {
+    "day": 5,
+    "type": "candy",
+    "mode": "hint",
+    "hint": "Aujourd'hui, quelque chose de gourmand t'attend…",
+    "title": "Une sucette rien que pour toi",
+    "emoji": "🍭",
+    "message": "Une douceur aussi sucrée que toi. Réclame-la quand tu veux !"
+  },
+  {
+    "day": 6,
+    "type": "digital",
+    "mode": "direct",
+    "title": "Une lettre pour toi",
+    "letter": "Mon amour,\n\nJe voulais t'écrire quelques lignes, juste pour te dire à quel point je suis heureux à tes côtés.\n\nChaque jour avec toi est un petit cadeau.",
+    "signature": "— Moi ♡"
+  },
+  {
+    "day": 7,
+    "type": "video",
+    "mode": "hint",
+    "hint": "Tu te souviens de ce jour-là ?",
+    "title": "Ce moment-là…",
+    "message": "Un de mes souvenirs préférés avec toi.",
+    "video": "/surprises/videos/exemple-souvenir.mp4",
+    "thumbnail": "/surprises/thumbnails/exemple-souvenir.webp"
+  },
+  {
+    "day": 8,
+    "type": "physical_gift",
+    "mode": "direct",
+    "title": "Surprise !",
+    "emoji": "🧣",
+    "message": "Pour te tenir bien au chaud cet hiver ❤️"
+  },
+  {
+    "day": 9,
+    "type": "digital",
+    "mode": "direct",
+    "title": "Une photo de nous",
+    "image": "/surprises/images/exemple-photo-01.webp",
+    "imageAlt": "Une photo de nous deux",
+    "caption": "Je pourrais la regarder pendant des heures.",
+    "message": "Mon instant préféré de l'année."
+  },
+  {
+    "day": 10,
+    "type": "candy",
+    "mode": "direct",
+    "title": "Bonbon du jour",
+    "emoji": "🍬",
+    "message": "Un petit bonbon pour adoucir ta journée."
+  },
+  {
+    "day": 11,
+    "type": "digital",
+    "mode": "direct",
+    "title": "Notre playlist",
+    "emoji": "🎶",
+    "message": "Quelques chansons qui me font penser à toi.",
+    "link": "https://open.spotify.com/",
+    "linkLabel": "Écouter notre playlist"
+  },
+  {
+    "day": 12,
+    "type": "physical_gift",
+    "mode": "hint",
+    "hint": "Un indice : ça se porte et ça brille un peu…",
+    "title": "Un petit cadeau",
+    "emoji": "🎁",
+    "message": "Ouvre-le doucement ❤️",
+    "clue": "regarde dans la poche de ton manteau"
+  },
+  {
+    "day": 13,
+    "type": "video",
+    "mode": "direct",
+    "title": "On recommence ?",
+    "video": "/surprises/videos/exemple-souvenir.mp4"
+  },
+  {
+    "day": 14,
+    "type": "digital",
+    "mode": "direct",
+    "title": "Quelques souvenirs",
+    "images": [
+      { "src": "/surprises/images/exemple-photo-01.webp", "caption": "Ce week-end-là" },
+      { "src": "/surprises/images/exemple-photo-02.webp", "caption": "Ton plus beau sourire" },
+      "/surprises/images/exemple-photo-03.webp"
+    ],
+    "message": "Mes petits trésors."
+  },
+  {
+    "day": 15,
+    "type": "candy",
+    "mode": "direct",
+    "title": "Chocolat chaud ?",
+    "emoji": "☕",
+    "message": "Ce soir, je te prépare un chocolat chaud avec plein de chantilly."
+  },
+  {
+    "day": 16,
+    "type": "digital",
+    "mode": "direct",
+    "title": "Une promesse",
+    "emoji": "🌙",
+    "message": "Ce bon est valable pour une soirée film, plaid et câlins. À utiliser sans modération."
+  },
+  {
+    "day": 17,
+    "type": "physical_gift",
+    "mode": "direct",
+    "title": "Un petit quelque chose",
+    "emoji": "🎀",
+    "message": "Rien de bien grand, mais choisi avec tout mon cœur."
+  },
+  {
+    "day": 18,
+    "type": "video",
+    "mode": "direct",
+    "title": "Un fou rire",
+    "message": "Je ne m'en lasse pas.",
+    "video": "/surprises/videos/exemple-souvenir.mp4",
+    "thumbnail": "/surprises/thumbnails/exemple-souvenir.webp"
+  },
+  {
+    "day": 19,
+    "type": "candy",
+    "mode": "hint",
+    "hint": "C'est rond, c'est doré, et ça se partage…",
+    "title": "Des chocolats !",
+    "emoji": "🍫",
+    "message": "Une boîte entière. Bon, tu m'en laisses un ?"
+  },
+  {
+    "day": 20,
+    "type": "digital",
+    "mode": "direct",
+    "title": "Ce que j'aime chez toi",
+    "letter": "Ton rire.\nTa façon de froncer le nez.\nTes mains froides dans les miennes.\n\nEt tout le reste.",
+    "signature": "♡"
+  },
+  {
+    "day": 21,
+    "type": "physical_gift",
+    "mode": "direct",
+    "title": "Pour toi",
+    "emoji": "🕯️",
+    "message": "Pour des soirées encore plus douces."
+  },
+  {
+    "day": 22,
+    "type": "digital",
+    "mode": "direct",
+    "title": "Un rendez-vous",
+    "emoji": "🍽️",
+    "message": "Samedi soir, je t'emmène dîner. Habille-toi chaudement !",
+    "links": [
+      { "url": "https://example.com", "label": "Voir le restaurant" }
+    ]
+  },
+  {
+    "day": 23,
+    "type": "candy",
+    "mode": "direct",
+    "title": "Avant-dernière douceur",
+    "emoji": "🍪",
+    "message": "Des biscuits de Noël, faits maison (enfin… presque)."
+  },
+  {
+    "day": 24,
+    "type": "video",
+    "mode": "hint",
+    "hint": "La veille de Noël, un petit message rien que pour toi…",
+    "title": "Joyeux réveillon ❤️",
+    "video": "/surprises/videos/exemple-souvenir.mp4",
+    "thumbnail": "/surprises/thumbnails/exemple-souvenir.webp"
+  },
+  {
+    "day": 25,
+    "type": "physical_gift",
+    "mode": "hint",
+    "hintTitle": "C'est le grand jour…",
+    "hint": "La dernière fenêtre cache la plus belle surprise. Prête ?",
+    "title": "Ton cadeau de Noël",
+    "emoji": "🎄",
+    "message": "Merci d'illuminer chacune de mes journées.\nJoyeux Noël, mon amour ❤️",
+    "signature": "Pour toujours ♡"
+  }
+]
