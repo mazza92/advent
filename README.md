@@ -158,8 +158,8 @@ Cette barre et tout le code d'aperçu sont **retirés du site publié** : sur Gi
 
 1. Crée un repository sur GitHub (il peut être privé si ton offre GitHub le permet pour Pages, sinon public).
 2. Pousse le projet sur la branche `main`.
-3. Sur GitHub : **Settings → Pages → Build and deployment → Source : GitHub Actions**.
-4. Chaque push sur `main` lance le workflow `.github/workflows/deploy.yml`, qui vérifie `surprises.json`, construit le site et le publie.
+3. Le workflow publie le site sur la branche `gh-pages`. Si le site n'apparaît pas, va dans **Settings → Pages → Source : Deploy from a branch**, branche `gh-pages`, dossier `/ (root)`.
+4. Chaque push sur `main` lance le workflow `.github/workflows/deploy.yml`, qui vérifie `surprises.json`, construit le site et le publie sur la branche `gh-pages`.
 5. L'adresse s'affiche dans l'onglet **Actions** (et dans Settings → Pages), du type `https://<pseudo>.github.io/<repo>/`.
 
 Domaine personnalisé : Settings → Pages → Custom domain.
