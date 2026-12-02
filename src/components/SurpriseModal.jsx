@@ -5,7 +5,17 @@ import GiftSurprise from './GiftSurprise';
 import DigitalSurprise from './DigitalSurprise';
 import ChristmasBurst from './ChristmasBurst';
 
+function LoadingSurprise() {
+  return (
+    <div className="surprise">
+      <div className="video-spinner surprise__loading" aria-label="Chargement" />
+      <p className="romantic surprise__message">Un instant, la magie arrive…</p>
+    </div>
+  );
+}
+
 const COMPONENTS = {
+  loading: LoadingSurprise,
   video: VideoSurprise,
   candy: CandySurprise,
   physical_gift: GiftSurprise,

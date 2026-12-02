@@ -2,5 +2,8 @@
   "year": 2026,
   "timeZone": "Europe/Paris",
   "title": "25 petites surprises pour toi ♡",
-  "subtitle": "Un peu de magie chaque jour jusqu'à Noël"
+  "subtitle": "Un peu de magie chaque jour jusqu'à Noël",
+  "supabaseUrl": "https://bvcncpjtytvdjfpizcwt.supabase.co",
+  "supabaseKey": "sb_publishable_thMaRboW98a-ztB1RaUWVQ_-StnoXOC",
+  "storageBucket": "advent"
 }

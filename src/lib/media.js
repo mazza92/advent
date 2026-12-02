@@ -3,7 +3,7 @@
 
 export function mediaUrl(path) {
   if (!path || typeof path !== 'string') return null;
-  if (/^(https?:)?\/\//i.test(path) || path.startsWith('data:')) return path;
+  if (/^(https?:)?\/\//i.test(path) || /^(data|blob):/.test(path)) return path;
   const base = import.meta.env.BASE_URL || '/';
   const clean = path.replace(/^\.?\//, '');
   return `${base.endsWith('/') ? base : base + '/'}${clean}`;

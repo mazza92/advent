@@ -1216,3 +1216,17 @@ img {
     display: none;
   }
 }
+
+/* ---------- Divers ---------- */
+
+.load-error {
+  margin: 20px auto 0;
+  max-width: 420px;
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--glacier);
+}
+.surprise__loading {
+  position: relative;
+  margin: 20px auto;
+}
